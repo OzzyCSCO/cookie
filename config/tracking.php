@@ -39,4 +39,16 @@ return [
         explode(',', env('TRACKING_ALLOWED_DOMAINS', ''))
     ),
 
+    /*
+    |--------------------------------------------------------------------------
+    | API Key
+    |--------------------------------------------------------------------------
+    |
+    | When set, every request to the tracking endpoints must include this
+    | value in the X-Api-Key header. Leave blank to disable the check.
+    |
+    */
+
+    'api_key' => env('TRACKING_API_KEY'),
+
 ];

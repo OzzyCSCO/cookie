@@ -7,6 +7,7 @@
 
     var scriptTag = document.currentScript;
     var endpoint = scriptTag.getAttribute('data-endpoint') || '';
+    var apiKey = scriptTag.getAttribute('data-api-key') || '';
     var cookieDomain = scriptTag.getAttribute('data-domain') || null;
     var cookieName = scriptTag.getAttribute('data-cookie-name') || '_ck_id';
     var cookieMaxDays = parseInt(scriptTag.getAttribute('data-max-days'), 10) || 365;
@@ -84,13 +85,18 @@
 
     function post(path, data) {
         var url = endpoint.replace(/\/+$/, '') + path;
+        var headers = {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+        };
+
+        if (apiKey) {
+            headers['X-Api-Key'] = apiKey;
+        }
 
         return fetch(url, {
             method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
-            },
+            headers: headers,
             body: JSON.stringify(data)
         }).then(function (response) {
             if (!response.ok) {
