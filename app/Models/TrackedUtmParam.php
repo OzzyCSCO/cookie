@@ -26,6 +26,11 @@ class TrackedUtmParam extends Model
         'custom_params' => 'array',
     ];
 
+    /**
+     * Get the visitor that owns this UTM param record.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<TrackedVisitor>
+     */
     public function visitor(): BelongsTo
     {
         return $this->belongsTo(TrackedVisitor::class, 'tracked_visitor_id');

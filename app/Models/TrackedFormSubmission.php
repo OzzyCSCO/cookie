@@ -21,6 +21,11 @@ class TrackedFormSubmission extends Model
         'extra_fields' => 'array',
     ];
 
+    /**
+     * Get the visitor that owns this form submission.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<TrackedVisitor>
+     */
     public function visitor(): BelongsTo
     {
         return $this->belongsTo(TrackedVisitor::class, 'tracked_visitor_id');

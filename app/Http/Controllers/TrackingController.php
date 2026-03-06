@@ -14,6 +14,9 @@ class TrackingController extends Controller
 
     /**
      * Identify a visitor on page load. Records UTMs if present.
+     *
+     * @param  Request  $request
+     * @return JsonResponse
      */
     public function identify(Request $request): JsonResponse
     {
@@ -56,6 +59,9 @@ class TrackingController extends Controller
 
     /**
      * Record a form submission.
+     *
+     * @param  Request  $request
+     * @return JsonResponse
      */
     public function form(Request $request): JsonResponse
     {
@@ -86,6 +92,9 @@ class TrackingController extends Controller
 
     /**
      * Return the current visitor's cookie payload.
+     *
+     * @param  Request  $request
+     * @return JsonResponse
      */
     public function visitor(Request $request): JsonResponse
     {

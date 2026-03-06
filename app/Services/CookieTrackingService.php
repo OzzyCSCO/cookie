@@ -11,6 +11,8 @@ class CookieTrackingService
 {
     /**
      * Generate a new unique cookie identifier.
+     *
+     * @return string UUID v4 string
      */
     public function generateCookieId(): string
     {
@@ -19,6 +21,10 @@ class CookieTrackingService
 
     /**
      * Resolve or create a visitor by cookie ID.
+     *
+     * @param  string  $cookieId  The unique cookie identifier
+     * @param  array   $meta      Optional metadata: page_url, referrer, ip, user_agent
+     * @return TrackedVisitor
      */
     public function resolveVisitor(string $cookieId, array $meta = []): TrackedVisitor
     {
@@ -40,6 +46,10 @@ class CookieTrackingService
     /**
      * Record UTM parameters for a visitor.
      * The first set recorded is automatically marked as the original.
+     *
+     * @param  TrackedVisitor  $visitor  The visitor to associate UTMs with
+     * @param  array           $utmData  UTM fields, gclid, custom_params, landing_page, referrer
+     * @return TrackedUtmParam|null  Null if no trackable data was provided
      */
     public function recordUtmParams(TrackedVisitor $visitor, array $utmData): ?TrackedUtmParam
     {
@@ -72,6 +82,10 @@ class CookieTrackingService
 
     /**
      * Record a form submission with a frozen snapshot of the current UTMs.
+     *
+     * @param  TrackedVisitor  $visitor  The visitor submitting the form
+     * @param  array           $data     Form data: email, form_identifier, page_url, extra_fields
+     * @return TrackedFormSubmission
      */
     public function recordFormSubmission(TrackedVisitor $visitor, array $data): TrackedFormSubmission
     {
@@ -98,6 +112,9 @@ class CookieTrackingService
 
     /**
      * Build the cookie payload to return to the client.
+     *
+     * @param  TrackedVisitor  $visitor  The visitor to build the payload for
+     * @return array{visitor_id: string, utm: array, gclid: string|null, custom_params: array, emails: string[]}
      */
     public function buildCookiePayload(TrackedVisitor $visitor): array
     {

@@ -15,11 +15,21 @@ class TrackedVisitor extends Model
         'user_agent',
     ];
 
+    /**
+     * Get all form submissions for this visitor.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<TrackedFormSubmission>
+     */
     public function formSubmissions(): HasMany
     {
         return $this->hasMany(TrackedFormSubmission::class);
     }
 
+    /**
+     * Get all UTM parameter records for this visitor.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<TrackedUtmParam>
+     */
     public function utmParams(): HasMany
     {
         return $this->hasMany(TrackedUtmParam::class);
