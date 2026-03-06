@@ -51,15 +51,21 @@ class CookieTrackingService
             'utm_content' => $utmData['utm_content'] ?? null,
         ]);
 
-        if (empty($utmFields)) {
+        $gclid = $utmData['gclid'] ?? null;
+        $customParams = !empty($utmData['custom_params']) ? $utmData['custom_params'] : null;
+
+        // Nothing to record
+        if (empty($utmFields) && !$gclid && !$customParams) {
             return null;
         }
 
         $isFirst = !$visitor->utmParams()->exists();
 
         return $visitor->utmParams()->create(array_merge($utmFields, [
+            'gclid' => $gclid,
             'landing_page' => $utmData['landing_page'] ?? null,
             'referrer' => $utmData['referrer'] ?? null,
+            'custom_params' => $customParams,
             'is_original' => $isFirst,
         ]));
     }
@@ -108,6 +114,8 @@ class CookieTrackingService
                     'utm_content' => $latestUtm->utm_content,
                 ])
                 : [],
+            'gclid' => $latestUtm?->gclid,
+            'custom_params' => $latestUtm?->custom_params ?? [],
             'emails' => $visitor->formSubmissions()
                 ->whereNotNull('email')
                 ->pluck('email')

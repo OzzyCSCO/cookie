@@ -26,6 +26,8 @@ class TrackingController extends Controller
             'utm_campaign' => 'nullable|string|max:255',
             'utm_term' => 'nullable|string|max:255',
             'utm_content' => 'nullable|string|max:255',
+            'gclid' => 'nullable|string|max:255',
+            'custom_params' => 'nullable|array',
         ]);
 
         $visitor = $this->trackingService->resolveVisitor($validated['cookie_id'], [
@@ -41,6 +43,8 @@ class TrackingController extends Controller
             'utm_campaign' => $validated['utm_campaign'] ?? null,
             'utm_term' => $validated['utm_term'] ?? null,
             'utm_content' => $validated['utm_content'] ?? null,
+            'gclid' => $validated['gclid'] ?? null,
+            'custom_params' => $validated['custom_params'] ?? null,
             'landing_page' => $validated['page_url'] ?? null,
             'referrer' => $validated['referrer'] ?? null,
         ]);

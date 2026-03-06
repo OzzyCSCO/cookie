@@ -148,6 +148,44 @@ class CookieTrackingServiceTest extends TestCase
         $this->assertEquals(0, $visitor->utmParams()->count());
     }
 
+    public function test_record_utm_params_stores_gclid(): void
+    {
+        $visitor = $this->service->resolveVisitor('gclid-test');
+
+        $utm = $this->service->recordUtmParams($visitor, [
+            'gclid' => 'EAIaIQobChMI_abc123',
+        ]);
+
+        $this->assertNotNull($utm);
+        $this->assertEquals('EAIaIQobChMI_abc123', $utm->gclid);
+    }
+
+    public function test_record_utm_params_stores_custom_params(): void
+    {
+        $visitor = $this->service->resolveVisitor('custom-params-test');
+
+        $utm = $this->service->recordUtmParams($visitor, [
+            'utm_source' => 'google',
+            'custom_params' => ['fbclid' => 'fb_123', 'ref' => 'partner'],
+        ]);
+
+        $this->assertNotNull($utm);
+        $this->assertEquals('fb_123', $utm->custom_params['fbclid']);
+        $this->assertEquals('partner', $utm->custom_params['ref']);
+    }
+
+    public function test_record_utm_params_records_with_only_gclid(): void
+    {
+        $visitor = $this->service->resolveVisitor('gclid-only-test');
+
+        $utm = $this->service->recordUtmParams($visitor, [
+            'gclid' => 'EAIaIQobChMI_xyz',
+        ]);
+
+        $this->assertNotNull($utm);
+        $this->assertTrue($utm->is_original);
+    }
+
     // ──────────────────────────────────────────────
     // recordFormSubmission
     // ──────────────────────────────────────────────
@@ -251,5 +289,21 @@ class CookieTrackingServiceTest extends TestCase
         $this->assertCount(2, $payload['emails']);
         $this->assertContains('a@example.com', $payload['emails']);
         $this->assertContains('b@example.com', $payload['emails']);
+    }
+
+    public function test_build_cookie_payload_includes_gclid_and_custom_params(): void
+    {
+        $visitor = $this->service->resolveVisitor('payload-gclid-test');
+
+        $this->service->recordUtmParams($visitor, [
+            'utm_source' => 'google',
+            'gclid' => 'EAIaIQobChMI_test',
+            'custom_params' => ['fbclid' => 'fb_test'],
+        ]);
+
+        $payload = $this->service->buildCookiePayload($visitor);
+
+        $this->assertEquals('EAIaIQobChMI_test', $payload['gclid']);
+        $this->assertEquals('fb_test', $payload['custom_params']['fbclid']);
     }
 }

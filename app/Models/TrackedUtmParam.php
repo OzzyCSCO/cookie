@@ -14,13 +14,16 @@ class TrackedUtmParam extends Model
         'utm_campaign',
         'utm_term',
         'utm_content',
+        'gclid',
         'landing_page',
         'referrer',
+        'custom_params',
         'is_original',
     ];
 
     protected $casts = [
         'is_original' => 'boolean',
+        'custom_params' => 'array',
     ];
 
     public function visitor(): BelongsTo

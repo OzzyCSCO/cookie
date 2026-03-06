@@ -53,22 +53,29 @@
     }
 
     // ──────────────────────────────────────────────
-    // UTM parser
+    // Query param parser
     // ──────────────────────────────────────────────
 
-    function getUtmParams() {
-        var params = new URLSearchParams(window.location.search);
-        var utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
-        var utm = {};
+    var knownKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'];
 
-        utmKeys.forEach(function (key) {
-            var val = params.get(key);
-            if (val) {
-                utm[key] = val;
+    function getTrackingParams() {
+        var params = new URLSearchParams(window.location.search);
+        var result = {};
+        var customParams = {};
+
+        params.forEach(function (val, key) {
+            if (knownKeys.indexOf(key) !== -1) {
+                result[key] = val;
+            } else {
+                customParams[key] = val;
             }
         });
 
-        return utm;
+        if (Object.keys(customParams).length > 0) {
+            result.custom_params = customParams;
+        }
+
+        return result;
     }
 
     // ──────────────────────────────────────────────
@@ -115,9 +122,9 @@
             referrer: document.referrer || null
         };
 
-        var utm = getUtmParams();
-        Object.keys(utm).forEach(function (key) {
-            payload[key] = utm[key];
+        var trackingParams = getTrackingParams();
+        Object.keys(trackingParams).forEach(function (key) {
+            payload[key] = trackingParams[key];
         });
 
         post('/api/track/identify', payload);

@@ -92,6 +92,35 @@ class TrackingControllerTest extends TestCase
             ->assertJsonValidationErrors(['cookie_id', 'utm_source']);
     }
 
+    public function test_identify_records_gclid(): void
+    {
+        $response = $this->postJson('/api/track/identify', [
+            'cookie_id' => 'gclid-visitor',
+            'gclid' => 'EAIaIQobChMI_abc',
+        ]);
+
+        $response->assertOk()
+            ->assertJsonPath('gclid', 'EAIaIQobChMI_abc');
+
+        $this->assertDatabaseHas('tracked_utm_params', [
+            'gclid' => 'EAIaIQobChMI_abc',
+        ]);
+    }
+
+    public function test_identify_records_custom_params(): void
+    {
+        $response = $this->postJson('/api/track/identify', [
+            'cookie_id' => 'custom-visitor',
+            'utm_source' => 'partner',
+            'custom_params' => ['fbclid' => 'fb_456', 'ref' => 'homepage'],
+        ]);
+
+        $response->assertOk();
+        $this->assertDatabaseHas('tracked_utm_params', [
+            'utm_source' => 'partner',
+        ]);
+    }
+
     // ──────────────────────────────────────────────
     // POST /api/track/form
     // ──────────────────────────────────────────────
