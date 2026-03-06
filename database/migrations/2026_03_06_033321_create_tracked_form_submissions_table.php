@@ -13,7 +13,16 @@ return new class extends Migration
     {
         Schema::create('tracked_form_submissions', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('tracked_visitor_id')->constrained('tracked_visitors')->cascadeOnDelete();
+            $table->string('email', 320)->nullable();
+            $table->string('form_identifier', 255)->nullable();
+            $table->string('page_url', 2048)->nullable();
+            $table->json('utm_snapshot')->nullable();
+            $table->json('extra_fields')->nullable();
             $table->timestamps();
+
+            $table->index('tracked_visitor_id');
+            $table->index('email');
         });
     }
 

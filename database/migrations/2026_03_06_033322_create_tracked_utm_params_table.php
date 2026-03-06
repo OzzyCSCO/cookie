@@ -13,7 +13,20 @@ return new class extends Migration
     {
         Schema::create('tracked_utm_params', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('tracked_visitor_id')->constrained('tracked_visitors')->cascadeOnDelete();
+            $table->string('utm_source', 255)->nullable();
+            $table->string('utm_medium', 255)->nullable();
+            $table->string('utm_campaign', 255)->nullable();
+            $table->string('utm_term', 255)->nullable();
+            $table->string('utm_content', 255)->nullable();
+            $table->string('landing_page', 2048)->nullable();
+            $table->string('referrer', 2048)->nullable();
+            $table->boolean('is_original')->default(false);
             $table->timestamps();
+
+            $table->index('tracked_visitor_id');
+            $table->index('utm_source');
+            $table->index('utm_campaign');
         });
     }
 
