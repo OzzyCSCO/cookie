@@ -69,7 +69,7 @@ class CookieTrackingService
      */
     public function recordFormSubmission(TrackedVisitor $visitor, array $data): TrackedFormSubmission
     {
-        $latestUtm = $visitor->utmParams()->latest()->first();
+        $latestUtm = $visitor->utmParams()->latest('id')->first();
 
         $utmSnapshot = $latestUtm
             ? array_filter([
@@ -95,7 +95,7 @@ class CookieTrackingService
      */
     public function buildCookiePayload(TrackedVisitor $visitor): array
     {
-        $latestUtm = $visitor->utmParams()->latest()->first();
+        $latestUtm = $visitor->utmParams()->latest('id')->first();
 
         return [
             'visitor_id' => $visitor->cookie_id,
